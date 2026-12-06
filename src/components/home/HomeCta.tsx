@@ -40,7 +40,7 @@ export function HomeCta() {
             href="/contact"
             className="inline-flex items-center gap-2 rounded-full bg-[#F6D9C8] px-6 py-4 text-sm font-bold text-[#5838AF] transition hover:bg-[#f0ccb6] sm:px-8"
           >
-            Start a Project
+            Start a Conversation
             <svg
               width="16"
               height="16"

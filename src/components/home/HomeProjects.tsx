@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { AdaptiveImage } from './AdaptiveImage';
 import { projects } from '../../data/projects';
+import { homeProjectBrands } from '../../content/home';
 
 // Same source of truth as the Portfolio page and its detail pages — the
 // first 4 entries in data/projects.ts are what shows here, so home and
@@ -12,8 +12,7 @@ const homeProjects = projects.slice(0, 4).map((project) => ({
   title: project.title,
   tag: `${project.category} • ${project.year}`,
   tagline: project.quote,
-  imageAlt: `${project.title} project image`,
-  imageSrc: project.image,
+  brand: homeProjectBrands[project.id] ?? { background: '#442C86', logo: '' },
 }));
 
 const EASE: [number, number, number, number] = [0, 0, 0.58, 1];
@@ -63,26 +62,26 @@ function ProjectCaption({ project }: { project: (typeof homeProjects)[number] })
   );
 }
 
+// Solid brand-colour card with the project's logo centred, per the design.
 function ProjectImage({ project }: { project: (typeof homeProjects)[number] }) {
+  const { brand } = project;
   return (
-    <>
-      {/* Blurred backdrop fills the portrait card so the wide banner can be
-          shown in full with object-contain instead of being cropped. Same
-          treatment used on the Portfolio page. */}
-      <img
-        aria-hidden="true"
-        alt=""
-        className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl"
-        src={project.imageSrc}
-      />
-      <AdaptiveImage
-        alt={project.imageAlt}
-        className="relative h-full w-full object-contain"
-        fallbackClassName="relative h-full"
-        fallbackLabel={`Add the image for ${project.title} in public/images/home.`}
-        src={project.imageSrc}
-      />
-    </>
+    <div
+      className={`absolute inset-0 flex items-center justify-center rounded-b-[24px] ${
+        brand.bordered ? 'border border-t-0 border-[#E4E4EA]' : ''
+      }`}
+      style={{ backgroundColor: brand.background }}
+    >
+      {brand.logo ? (
+        <img
+          alt={`${project.title} logo`}
+          className="w-[68%] max-w-[240px] object-contain"
+          src={brand.logo}
+        />
+      ) : (
+        <span className="text-2xl font-bold text-white">{project.title}</span>
+      )}
+    </div>
   );
 }
 
@@ -96,7 +95,7 @@ function ViewAllProjectsLink({ className = '' }: { className?: string }) {
         navigate('/portfolio');
       }}
       style={{ color: '#fff' }}
-      className={`inline-flex items-center justify-center gap-3 rounded-full bg-[#5838AF] px-6 py-4 text-sm font-bold uppercase tracking-wide !text-white transition hover:bg-[#4c2f9c] ${className}`}
+      className={`inline-flex items-center justify-center gap-3 rounded-[16px] bg-[#5838AF] px-6 py-5 text-lg font-semibold uppercase tracking-wide !text-white transition hover:bg-[#4c2f9c] ${className}`}
     >
       View all projects
       <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[#442C86] text-white">
@@ -134,7 +133,7 @@ export function HomeProjects() {
               className="font-bold leading-[1.4] text-[#442C86]"
               style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: 28 }}
             >
-              Featured Projects<span className="text-[#F6D9C8]">.</span>
+              Featured Projects<span className="text-[#8F7BEA]">.</span>
             </h2>
             <p
               className="mt-1 font-normal leading-[1.4] text-[#442C86]"
@@ -151,7 +150,7 @@ export function HomeProjects() {
               <figure
                 key={project.title}
                 onClick={() => navigate(`/portfolio/${project.id}`)}
-                className="relative h-[26rem] w-[85%] shrink-0 cursor-pointer snap-center overflow-hidden rounded-b-[24px] bg-slate-100"
+                className="relative h-[26rem] w-[85%] shrink-0 cursor-pointer snap-center overflow-hidden rounded-b-[24px]"
               >
                 <ProjectImage project={project} />
                 <span className="absolute left-4 top-4 rounded-full bg-black/50 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
@@ -195,14 +194,14 @@ export function HomeProjects() {
                 className="max-w-[345px] font-bold leading-[1.4]"
                 style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: 40 }}
               >
-                Featured Projects<span className="text-[#F6D9C8]">.</span>
+                Featured Projects<span className="text-[#8F7BEA]">.</span>
               </h2>
 
               <motion.p
                 initial={false}
                 animate={{ opacity: isSidebarActive ? 1 : 0 }}
                 transition={{ duration: 0.2, ease: EASE }}
-                className="mt-4 max-w-[345px] font-normal leading-[1.4] text-white/80"
+                className="mt-4 max-w-[345px] font-normal leading-[1.4] text-white"
                 style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: 23 }}
               >
                 Here are some of what we&apos;ve built.
@@ -235,7 +234,7 @@ export function HomeProjects() {
                 onClick={() => navigate(`/portfolio/${project.id}`)}
                 animate={{ width: size.width, height: size.height }}
                 transition={{ duration: 0.3, ease: EASE }}
-                className="group relative shrink-0 cursor-pointer overflow-hidden rounded-b-[24px] bg-slate-100 shadow-[0_20px_50px_rgba(73,42,144,0.08)]"
+                className="group relative shrink-0 cursor-pointer overflow-hidden rounded-b-[24px] shadow-[0_20px_50px_rgba(73,42,144,0.08)]"
               >
                 <ProjectImage project={project} />
 

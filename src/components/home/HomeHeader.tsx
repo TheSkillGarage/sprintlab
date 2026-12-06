@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { homeAssetPaths } from '../../content/home';
+import { homeAssetPaths, homeDesktopNavigationLinks } from '../../content/home';
 import { HomeMenuOverlay } from './HomeMenuOverlay';
 
 const EASE: [number, number, number, number] = [0, 0, 0.58, 1];
@@ -33,8 +33,23 @@ export function HomeHeader() {
           />
         </a>
 
+        <nav aria-label="Primary" className={menuOpen ? 'hidden' : 'hidden lg:block'}>
+          <ul className="flex items-center gap-[42px]">
+            {homeDesktopNavigationLinks.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  className="font-['IBM_Plex_Sans'] text-center text-[23px] font-normal leading-[1.4] tracking-normal text-[#363636] transition-colors duration-200 hover:text-[#442C86] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#442C86]"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <motion.button
-          className={`inline-flex items-center cursor-pointer gap-3 rounded-full py-3 pl-5 pr-2 text-sm font-bold uppercase tracking-[0.08em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
+          className={`${menuOpen ? 'inline-flex' : 'inline-flex lg:hidden'} items-center cursor-pointer gap-3 rounded-full py-3 pl-5 pr-2 text-sm font-bold uppercase tracking-[0.08em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
             menuOpen
               ? 'bg-white text-black focus-visible:outline-white'
               : 'bg-black text-white hover:bg-neutral-900 focus-visible:outline-black'

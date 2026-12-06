@@ -17,9 +17,14 @@ export function HomeServices() {
             Because sticky positioning is native, this reverses perfectly on
             scroll-up with zero extra logic — the browser just un-sticks the
             covering card and the one underneath re-emerges. */}
-        <div className="grid gap-6 sm:gap-10">
+        <div className="grid gap-6 sm:gap-10 lg:gap-12">
           {homeServiceCards.map((service, index) => (
-            <StickyCard key={service.number} data={service} index={index} />
+            <StickyCard
+              key={service.number}
+              data={service}
+              index={index}
+              href="/contact"
+            />
           ))}
         </div>
       </div>
