@@ -11,7 +11,7 @@ function Sparkle({ className = '' }: { className?: string }) {
   );
 }
 
-export function HomeCta() {
+export function HomeCta({ label = 'Start a Conversation' }: { label?: string }) {
   return (
     <section
       className="relative overflow-hidden bg-[#5B3FA6] px-6 py-16 text-center text-white sm:px-10 sm:py-24"
@@ -40,7 +40,7 @@ export function HomeCta() {
             href="/contact"
             className="inline-flex items-center gap-2 rounded-full bg-[#F6D9C8] px-6 py-4 text-sm font-bold text-[#5838AF] transition hover:bg-[#f0ccb6] sm:px-8"
           >
-            Start a Project
+            {label}
             <svg
               width="16"
               height="16"

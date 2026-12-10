@@ -5,6 +5,16 @@ export const homeNavigationLinks = [
   { label: 'Contact', href: '/contact' },
 ] as const;
 
+// Inline desktop header navigation (lg and up). Mobile keeps the Menu overlay.
+// No dedicated Careers page exists yet, so it points to Contact for now.
+export const homeDesktopNavigationLinks = [
+  { label: 'Services', href: '/#services' },
+  { label: 'Portfolio', href: '/portfolio' },
+  { label: 'About Us', href: '/about' },
+  { label: 'Careers', href: '/contact' },
+  { label: 'Contact Us', href: '/contact' },
+] as const;
+
 export const homeClientBrands = [
   { name: 'Capsule', icon: '/icons/home/brands/capsule.svg', muted: true },
   { name: 'Hourglass', icon: '/icons/home/brands/hourglass.svg', muted: false },
@@ -23,41 +33,69 @@ export const homeHeroStats = [
 // (see HomeProjects.tsx) so home and /portfolio always show identical
 // images and content — no separate list to keep in sync here anymore.
 
+// Featured Projects cards on the home page: brand colour + logo per
+// project, keyed by the project id in data/projects.ts.
+export const homeProjectBrands: Record<
+  string,
+  { background: string; logo: string; bordered?: boolean }
+> = {
+  '1': { background: '#67005E', logo: '/images/home/projects/coachme-ai-logo.png' },
+  '2': {
+    background: '#FFFFFF',
+    logo: '/images/home/projects/afroshop-logo.png',
+    bordered: true,
+  },
+  '3': { background: '#000000', logo: '/images/home/projects/theskillgarage-logo.png' },
+  '4': { background: '#004B08', logo: '/images/home/projects/speakeet-logo.png' },
+};
+
 export const homeServiceCards = [
   {
     number: '01',
-    title: 'Marketing',
+    title: 'Solutions Discovery & Business Analysis',
     description:
-      'Reach your ideal customers and grow your business with our tailored marketing solutions. Let us help you craft a powerful message and connect with your target audience.',
+      'Your product starts with the right problem. Let us run discovery, research and workshops, then turn your business goals into clear, testable requirements and stay with the work through delivery and adoption.',
     tone: 'light',
   },
   {
     number: '02',
-    title: 'Web Design',
+    title: 'Product Management & Solutions Architecture',
     description:
-      'Your website is the virtual front door to your business. Let us create a stunning and user-friendly design that captivates your audience and drives conversions.',
+      'Turn strategy into a build plan. Our product and architecture experts decide what to build and how to build it, so every release stays aligned with your goals and ready to scale.',
     tone: 'dark',
   },
   {
     number: '03',
-    title: 'Branding',
+    title: 'End-to-End Software Solutions',
     description:
-      'Your brand is more than just a name or logo, it\u2019s a promise to your customers. Let us help you build a brand that communicates your values and resonates with your target audience.',
+      'Your product deserves one accountable team. We design, build, launch and run your websites, apps and platforms, from the first requirement to ongoing optimization, keeping your product reliable, scalable and ready to grow.',
     tone: 'light',
   },
   {
     number: '04',
-    title: 'Web Development',
+    title: 'AI Agents & Applied AI',
     description:
-      'Transform your ideas into reality with our custom software development services. Our team of experts will bring your vision to life and create solutions that streamline your business processes.',
+      'Put AI to work inside the business you already run. We build agents and AI-powered workflows connected to your systems and data, starting with an AI Readiness Audit to find where it pays.',
     tone: 'dark',
+  },
+  {
+    number: '05',
+    title: 'Ad Hoc Staffing',
+    description:
+      'Your team, extended. Vetted analysts, product leaders, engineers and designers join and contribute from day one. Scale up, fill a skills gap or cover a key role as your needs change.',
+    tone: 'light',
   },
 ] as const;
 
-export const homeImpactMetrics = [
-  { value: '40+', label: 'Clients served' },
-  { value: '90%', label: 'Success score' },
-  { value: '10+', label: 'Years of expertise' },
+// Story section stats: shown as two rows, above and below the headline.
+export const homeStoryMetricsTop = [
+  { value: '10 weeks', label: 'Median time from kickoff to first release' },
+  { value: '23+', label: 'AI agents and automations in production' },
+] as const;
+
+export const homeStoryMetricsBottom = [
+  { value: '95%', label: 'Of clients come back for a second project' },
+  { value: '21 days', label: 'Average time to place an adhoc specialist' },
 ] as const;
 
 export const homeSocialLinks = [

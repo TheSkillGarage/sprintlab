@@ -1,64 +1,5 @@
-import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { homeAssetPaths } from '../../content/home';
-
-const EASE: [number, number, number, number] = [0, 0, 0.58, 1];
-const ROTATOR_PHRASES = [
-  'online presence.',
-  'brand identity.',
-  'digital products.',
-  'growth potential',
-];
-
-const HOLD_MS = 2500;
-const SLIDE_DURATION_S = 0.5;
-
-function RotatingHeadline() {
-  const [index, setIndex] = useState(0);
-  const [animate, setAnimate] = useState(true);
-  const items = [...ROTATOR_PHRASES, ROTATOR_PHRASES[0]];
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setAnimate(true);
-      setIndex((currentIndex) => currentIndex + 1);
-    }, HOLD_MS);
-    return () => window.clearInterval(id);
-  }, []);
-
-  useEffect(() => {
-    if (index === ROTATOR_PHRASES.length) {
-      const timeoutId = window.setTimeout(() => {
-        setAnimate(false);
-        setIndex(0);
-      }, SLIDE_DURATION_S * 1000);
-      return () => window.clearTimeout(timeoutId);
-    }
-    return undefined;
-  }, [index]);
-
-  return (
-    <span className="block overflow-hidden" style={{ height: '1.05em' }}>
-      <motion.span
-        className="block"
-        animate={{ y: `-${index * 1.05}em` }}
-        transition={
-          animate ? { duration: SLIDE_DURATION_S, ease: EASE } : { duration: 0 }
-        }
-      >
-        {items.map((text, itemIndex) => (
-          <span
-            className="block text-[#442C86]"
-            key={itemIndex}
-            style={{ height: '1.05em' }}
-          >
-            {text}
-          </span>
-        ))}
-      </motion.span>
-    </span>
-  );
-}
 
 const AVATARS = ['avatar1', 'avatar2', 'avatar3', 'avatar4', 'avatar5'] as const;
 
@@ -72,8 +13,8 @@ export function HomeHero() {
     <section className="relative overflow-hidden bg-[#F5F5FD] hero-fold" id="hero">
       <div className="hero-fold-inner relative z-10 mx-auto flex flex-col pb-16 pt-8 sm:pb-20 lg:pt-10">
         <h1 className="hero-heading mx-auto max-w-5xl p-4 text-center font-bold leading-[1.05] tracking-tight text-[#442C86]">
-          <span className="block">We amplify your</span>
-          <RotatingHeadline />
+          <span className="block">We help you</span>
+          <span className="block">build right.</span>
         </h1>
 
         {/*
@@ -103,8 +44,8 @@ export function HomeHero() {
               className="absolute inset-x-0 mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-4 sm:flex-row sm:items-end sm:justify-between sm:py-6 md:px-[70px]"
               style={{ bottom: 'min(99px, 10vh)' }}
             >
-              <div className="flex w-full max-w-[437px] items-center gap-6 rounded-3xl border border-white/70 bg-white/10 px-6 py-4 backdrop-blur-md sm:px-8 sm:py-6">
-                <div className="flex -space-x-3 rounded-full border border-[#C3BEF4] p-2">
+              <div className="flex w-fit shrink-0 items-center gap-6 rounded-3xl border border-white/70 bg-white/10 px-8 py-6 backdrop-blur-md">
+                <div className="flex shrink-0 -space-x-2">
                   {[
                     homeAssetPaths.avatar1,
                     homeAssetPaths.avatar2,
@@ -116,29 +57,32 @@ export function HomeHero() {
                       key={src}
                       src={src}
                       alt=""
-                      className="size-10 rounded-full object-cover ring-2 ring-[#8A38F5]/10"
+                      className="size-8 rounded-full object-cover ring-2 ring-white/40"
                     />
                   ))}
                 </div>
-                <span className="text-lg text-white">50+ satisfied clients</span>
+                <span className="whitespace-nowrap text-[15px] text-white">
+                  42+ satisfied clients across 7 industries
+                </span>
               </div>
 
               <div className="flex w-full max-w-[500px] flex-col gap-3 sm:ml-auto">
                 <div className="rounded-3xl bg-[#442C86] px-8 py-6 text-white">
-                  <p className="text-lg leading-[1.4]">
-                    This is where creativity meets technology to elevate your business.
-                    From web design and development to marketing and branding, we&apos;ve
-                    got you covered.
+                  <p className="text-base leading-[1.4]">
+                    From requirements to release, SprintLab Digital gives growing
+                    organizations one aligned team of analysts, product leaders,
+                    architects and engineers. You get enterprise-grade delivery without
+                    the enterprise budget.
                   </p>
                 </div>
 
                 <a
-                  href="/contact"
-                  aria-label="Start a project"
+                  href="/#services"
+                  aria-label="Explore services"
                   className="flex items-center justify-between rounded-3xl bg-[#F6D9C8] px-8 py-6 transition hover:bg-[#f0ccb6]"
                 >
                   <span className="text-lg font-semibold uppercase tracking-wide text-[#442C86]">
-                    Start a project
+                    Explore services
                   </span>
                   <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[#442C86] text-white">
                     <svg
@@ -176,19 +120,20 @@ export function HomeHero() {
           <div className="mx-auto flex max-w-xl flex-col gap-3 px-4 sm:px-6">
             <div className="w-full rounded-3xl bg-[#442C86] px-6 py-5 text-white sm:px-8 sm:py-6">
               <p className="text-base leading-[1.5] sm:text-lg">
-                This is where creativity meets technology to elevate your business. From
-                web design and development to marketing and branding, we&apos;ve got you
-                covered.
+                From requirements to release, SprintLab Digital gives growing
+                organizations one aligned team of analysts, product leaders, architects
+                and engineers. You get enterprise-grade delivery without the enterprise
+                budget.
               </p>
             </div>
 
             <a
-              href="/contact"
-              aria-label="Start a project"
+              href="/#services"
+              aria-label="Explore services"
               className="flex w-full items-center justify-between rounded-3xl bg-[#F6D9C8] px-6 py-5 transition hover:bg-[#f0ccb6] sm:px-8 sm:py-6"
             >
               <span className="text-sm font-semibold uppercase tracking-wide text-[#442C86] sm:text-lg">
-                Start a project
+                Explore services
               </span>
               <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[#442C86] text-white sm:size-10">
                 <svg
@@ -237,7 +182,9 @@ export function HomeHero() {
                   />
                 ))}
               </div>
-              <span className="text-sm text-white sm:text-lg">50+ satisfied clients</span>
+              <span className="text-[13px] leading-snug text-white sm:whitespace-nowrap sm:text-base">
+                42+ satisfied clients across 7 industries
+              </span>
             </div>
           </div>
         </div>

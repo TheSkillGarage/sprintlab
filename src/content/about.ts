@@ -4,39 +4,64 @@ export const aboutHeroContent = {
   title: 'About Us',
   imageAlt: 'People watching sunset',
   imageSrc: AboutHero,
-  overlayText: 'Building Brands',
+  overlayText: 'Built for Execution',
   description:
-    "At SprintLab Digital, we're passionate about building brands that stand out in today's competitive digital landscape. We specialize in crafting unique brand identities, creating engaging marketing campaigns, and developing innovative software solutions that drive results. Let us help you tell your story and connect with your audience in a meaningful way.",
+    'SprintLab Digital delivers enterprise-grade technology without the overhead. We unify product management, business analysis, architecture, and engineering into one team so what gets built aligns with your business. From end-to-end product delivery and AI workflows to embedded specialists, we own execution from discovery through launch.',
+  ctaLabel: 'Explore Services',
+  ctaHref: '/#services',
 };
+
+export const aboutMissionContent =
+  'Our mission is to give growing organizations enterprise-grade technology delivery without the enterprise cost and complexity, taking every solution from discovery through engineering to delivery and continuous improvement, while building the right way.';
 
 export const aboutApproachCards = [
   {
     number: '01',
-    title: 'Immersion & Vision',
+    title: 'Define',
     description:
-      'Our team immerses themselves in your business to gain a deep understanding and develop a clear vision for success. Through collaboration and strategic planning, we create a roadmap for achieving your goals.',
-    tone: 'light',
+      'We work through your business, users, market and constraints to agree what success looks like before any code is written. Workshops and research become prioritized requirements and measured goals.',
+    items: [
+      'Stakeholder and user insight',
+      'Competitive analysis',
+      'Solution scope and product vision',
+      'Measurable success metrics',
+    ],
   },
   {
     number: '02',
-    title: 'Conceive & Design',
+    title: 'Design',
     description:
-      'From concept to design, our team blends creativity and technical expertise to bring your vision to life. We work closely with you to develop unique and engaging solutions that resonate with your target audience.',
-    tone: 'dark',
+      'We design the solution and the infrastructure, and plan delivery around your budget and timeline. You get a clear blueprint, a realistic roadmap and full visibility of what will be delivered, and when.',
+    items: [
+      'Solution architecture and technical blueprint',
+      'Delivery roadmap and timeline',
+      'Budget and resource plan',
+      'Clear visibility of scope and milestones',
+    ],
   },
   {
     number: '03',
-    title: 'Implementation & Testing',
+    title: 'Build',
     description:
-      'Our skilled developers and quality assurance team work tirelessly to develop and rigorously test our solutions to ensure optimal performance and user experience. We utilize the latest technologies and best practices to deliver robust and scalable solutions.',
-    tone: 'light',
+      'Our designers and engineers deliver UX, engineering and AI integration in short sprints, with a working demo at the end of each one. We release with a controlled go-live and train your team so they are using it from day one.',
+    items: [
+      'A working demo every sprint',
+      'Acceptance testing and QA',
+      'A controlled, low disruption launch',
+      'A trained team, ready on day one',
+    ],
   },
   {
     number: '04',
-    title: 'Evaluate & Iterate',
+    title: 'Run',
     description:
-      'We are committed to ongoing success and continual improvement. Through regular evaluation and iteration, we adapt our solutions to meet your evolving needs and help you stay ahead of the competition.',
-    tone: 'dark',
+      'After launch, we measure performance against the metrics agreed in Define and keep improving with ongoing support. As your business grows, we help the product evolve with it.',
+    items: [
+      'Performance reporting against agreed metrics',
+      'Ongoing support and maintenance',
+      'A continuous improvement roadmap',
+      'Product evolution as you grow',
+    ],
   },
 ] as const;
 
