@@ -85,7 +85,13 @@ function ProjectImage({ project }: { project: (typeof homeProjects)[number] }) {
   );
 }
 
-function ViewAllProjectsLink({ className = '' }: { className?: string }) {
+function ViewAllProjectsLink({
+  className = '',
+  label = 'View all projects',
+}: {
+  className?: string;
+  label?: string;
+}) {
   const navigate = useNavigate();
   return (
     <a
@@ -97,7 +103,7 @@ function ViewAllProjectsLink({ className = '' }: { className?: string }) {
       style={{ color: '#fff' }}
       className={`inline-flex items-center justify-center gap-3 rounded-[16px] bg-[#5838AF] px-6 py-5 text-lg font-semibold uppercase tracking-wide !text-white transition hover:bg-[#4c2f9c] ${className}`}
     >
-      View all projects
+      {label}
       <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[#442C86] text-white">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path
@@ -113,7 +119,17 @@ function ViewAllProjectsLink({ className = '' }: { className?: string }) {
   );
 }
 
-export function HomeProjects() {
+export function HomeProjects({
+  title = 'Featured Projects',
+  description = "Here are some of what we've built.",
+  linkLabel = 'View all projects',
+  sectionId = 'work',
+}: {
+  title?: string;
+  description?: string;
+  linkLabel?: string;
+  sectionId?: string;
+}) {
   const navigate = useNavigate();
   // Card 0 (the sidebar) is active by default — this is the true initial
   // state per the reference: sidebar at 400x600, Balenciaga (card 1) at
@@ -123,7 +139,7 @@ export function HomeProjects() {
   const isSidebarActive = sidebarRole === 'active';
 
   return (
-    <section className="bg-white py-16 sm:py-20" id="work">
+    <section className="bg-white py-16 sm:py-20" id={sectionId}>
       <div className="mx-auto w-[min(1440px,calc(100%-32px))] md:px-[70px]">
         {/* MOBILE: plain heading above, a peeking snap-carousel of project
             cards, and a full-width button below the carousel. */}
@@ -133,13 +149,14 @@ export function HomeProjects() {
               className="font-bold leading-[1.4] text-[#442C86]"
               style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: 28 }}
             >
-              Featured Projects<span className="text-[#8F7BEA]">.</span>
+              {title}
+              <span className="text-[#8F7BEA]">.</span>
             </h2>
             <p
               className="mt-1 font-normal leading-[1.4] text-[#442C86]"
               style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: 17 }}
             >
-              Here are some of what we&apos;ve built.
+              {description}
             </p>
           </div>
 
@@ -161,7 +178,7 @@ export function HomeProjects() {
             ))}
           </div>
 
-          <ViewAllProjectsLink className="w-full" />
+          <ViewAllProjectsLink label={linkLabel} className="w-full" />
         </div>
 
         {/* DESKTOP/TABLET: one uniform 5-card row, top-aligned. overflow-x-auto
@@ -194,7 +211,8 @@ export function HomeProjects() {
                 className="max-w-[345px] font-bold leading-[1.4]"
                 style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: 40 }}
               >
-                Featured Projects<span className="text-[#8F7BEA]">.</span>
+                {title}
+                <span className="text-[#8F7BEA]">.</span>
               </h2>
 
               <motion.p
@@ -204,7 +222,7 @@ export function HomeProjects() {
                 className="mt-4 max-w-[345px] font-normal leading-[1.4] text-white"
                 style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: 23 }}
               >
-                Here are some of what we&apos;ve built.
+                {description}
               </motion.p>
             </div>
 
@@ -213,7 +231,7 @@ export function HomeProjects() {
               animate={{ opacity: isSidebarActive ? 1 : 0 }}
               transition={{ duration: 0.2, ease: EASE }}
             >
-              <ViewAllProjectsLink className="w-fit" />
+              <ViewAllProjectsLink label={linkLabel} className="w-fit" />
             </motion.div>
           </motion.aside>
 

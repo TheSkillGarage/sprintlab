@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 
 type ContactFormValues = {
   name: string;
@@ -40,38 +40,9 @@ function Field({
   );
 }
 
-// Measures the site's real <header> element and keeps that measurement in
-// sync (ResizeObserver + orientation/resize changes), so the hero can be
-// sized to exactly "viewport minus header" rather than guessing a fixed
-// header height that could silently drift out of date if the header's own
-// padding ever changes.
-function useHeaderHeight() {
-  const [headerHeight, setHeaderHeight] = useState(0);
-
-  useLayoutEffect(() => {
-    const headerEl = document.querySelector('header');
-    if (!headerEl) return undefined;
-
-    const update = () => setHeaderHeight(headerEl.getBoundingClientRect().height);
-    update();
-
-    const observer = new ResizeObserver(update);
-    observer.observe(headerEl);
-    window.addEventListener('orientationchange', update);
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('orientationchange', update);
-    };
-  }, []);
-
-  return headerHeight;
-}
-
 export function Contact() {
   const [values, setValues] = useState<ContactFormValues>(INITIAL_VALUES);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'submitted'>('idle');
-  const headerHeight = useHeaderHeight();
 
   function updateField<K extends keyof ContactFormValues>(
     key: K,
@@ -107,37 +78,32 @@ export function Contact() {
 
   return (
     <>
-      {/*
-        Hero fills exactly (100dvh - real header height), so header + hero
-        together always occupy the full viewport on first load, on every
-        device — not a single pixel of the form section is visible until
-        the user scrolls. 100dvh (not 100vh) is used so mobile browser
-        chrome showing/hiding doesn't cause the hero to overshoot the
-        visible viewport. headerHeight starts at 0 for exactly one frame
-        before layout-effect measurement runs, which briefly makes the hero
-        slightly taller than intended — imperceptible in practice since it
-        resolves before paint via useLayoutEffect, not useEffect.
-      */}
       <section
-        className="flex flex-col items-center justify-center bg-[#F5F5FD] px-6 pb-14 text-center sm:px-10"
-        style={{ minHeight: `calc(80dvh - ${headerHeight}px)` }}
+        className="bg-[#F5F5FD] px-4 pb-16 pt-16 text-center sm:px-6 sm:py-20 lg:px-[70px] lg:pb-[80px] lg:pt-[130px]"
         id="contact-hero"
       >
-        <h1
-          className="mx-auto max-w-5xl text-center font-bold text-[#442C86]"
-          style={{
-            fontFamily: 'IBM Plex Sans, sans-serif',
-            fontWeight: 700,
-            fontSize: 'clamp(2.5rem, 9vw, 130px)',
-            lineHeight: '120%',
-            letterSpacing: '0%',
-          }}
-        >
-          How Can We
-          <br />
-          Help<span className="text-[#442C86]">?</span>
+        <h1 className="mx-auto max-w-[1100px] text-[clamp(2.5rem,9vw,130px)] font-bold leading-[1.2] text-[#442C86]">
+          Ready to start
+          <br />a{' '}
+          <span className="relative isolate inline-block">
+            <span className="relative z-10">project?</span>
+            <svg
+              className="pointer-events-none absolute -bottom-[0.04em] -left-[4%] h-[0.34em] w-[108%]"
+              viewBox="0 0 510 54"
+              preserveAspectRatio="none"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M10 44Q255 -22 500 44"
+                stroke="#FF9B78"
+                strokeWidth="15"
+                strokeLinecap="round"
+              />
+            </svg>
+          </span>
         </h1>
-        <p className="mx-auto mt-5 max-w-xl pb-4 sm:pb-0 text-base leading-7 text-[#442C86]/80 sm:text-lg">
+        <p className="mx-auto mt-10 max-w-[920px] text-base leading-[1.4] text-[#442C86] sm:text-xl lg:mt-[54px] lg:text-[28px]">
           Whether you have a question, want to tell us about your project, or are
           interested in working together, we&apos;ll be happy to hear from you!
         </p>
