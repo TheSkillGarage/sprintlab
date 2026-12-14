@@ -18,12 +18,10 @@ export function PortfolioDetails() {
 
   const handleBack = () => {
     navigate('/portfolio');
-    window.scrollTo(0, 0);
   };
 
   const handleNext = () => {
     navigate(`/portfolio/${nextProject.id}`);
-    window.scrollTo(0, 0); // scroll to top when navigating to next project
   };
 
   return (
@@ -64,49 +62,11 @@ export function PortfolioDetails() {
             </div>
             <div className="grid grid-cols-[100px_1fr] md:grid-cols-[150px_1fr] gap-4">
               <span className="font-bold text-primary-100 text-base lg:text-[19px]">
-                Year:
-              </span>
-              <span className="text-base lg:text-[19px] text-grey-900">
-                {project.year}
-              </span>
-            </div>
-            <div className="grid grid-cols-[100px_1fr] md:grid-cols-[150px_1fr] gap-4">
-              <span className="font-bold text-primary-100 text-base lg:text-[19px]">
-                Country:
-              </span>
-              <span className="text-base lg:text-[19px] text-grey-900">
-                {project.country}
-              </span>
-            </div>
-            <div className="grid grid-cols-[100px_1fr] md:grid-cols-[150px_1fr] gap-4">
-              <span className="font-bold text-primary-100 text-base lg:text-[19px]">
                 Scope of Work:
               </span>
               <span className="text-base lg:text-[19px] text-grey-900">
                 {project.scope}
               </span>
-            </div>
-            <div className="grid grid-cols-[100px_1fr] md:grid-cols-[150px_1fr] gap-4 items-center">
-              <span className="font-bold text-primary-100 text-base lg:text-[19px]">
-                Team:
-              </span>
-              <div className="flex -space-x-3">
-                <img
-                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=128&h=128"
-                  alt="Team member 1"
-                  className="w-10 h-10 md:w-12 md:h-12 rounded-full border-[3px] border-[#DCDBF9] object-cover z-30"
-                />
-                <img
-                  src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=128&h=128"
-                  alt="Team member 2"
-                  className="w-10 h-10 md:w-12 md:h-12 rounded-full border-[3px] border-[#DCDBF9] object-cover z-20"
-                />
-                <img
-                  src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=128&h=128"
-                  alt="Team member 3"
-                  className="w-10 h-10 md:w-12 md:h-12 rounded-full border-[3px] border-[#DCDBF9] object-cover z-10"
-                />
-              </div>
             </div>
           </div>
         </div>

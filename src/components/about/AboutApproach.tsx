@@ -50,7 +50,15 @@ function ApproachCard({ step }: { step: ApproachStep }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="relative">
+    <div
+      className={`relative ${
+        step.number === '03'
+          ? 'lg:col-start-2 lg:row-start-2'
+          : step.number === '04'
+            ? 'lg:col-start-1 lg:row-start-2'
+            : ''
+      }`}
+    >
       <article className="relative z-10 flex h-full flex-col rounded-[24px] bg-[#F5F5FD] px-6 pb-8 pt-14 sm:px-8 lg:min-h-[450px] lg:px-10 lg:pb-16 lg:pt-[64px]">
         <span
           aria-hidden="true"
