@@ -9,7 +9,8 @@ interface PageLayoutProps {
 
 export function PageLayout({ children }: PageLayoutProps) {
   const { pathname } = useLocation();
-  const spaciousCta = pathname === '/services' || pathname === '/careers';
+  const spaciousCta =
+    pathname === '/services' || pathname === '/careers' || pathname === '/portfolio';
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <HomeHeader />
