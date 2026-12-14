@@ -10,13 +10,13 @@ const DURATION = 0.3;
 export function HomeHeader() {
   const { pathname, hash } = useLocation();
   const hasWhiteHeader =
+    pathname === '/services' ||
+    pathname === '/careers' ||
     pathname === '/about' ||
     pathname === '/contact' ||
     pathname === '/portfolio' ||
     pathname.startsWith('/portfolio/');
   function isCurrent(link: (typeof homeDesktopNavigationLinks)[number]) {
-    // Careers currently points to Contact as a fallback, not its own page.
-    if (link.label === 'Careers') return false;
     const [path, anchor] = link.href.split('#');
     if (anchor) return pathname === path && hash === `#${anchor}`;
     return pathname === path || pathname.startsWith(`${path}/`);
@@ -52,7 +52,7 @@ export function HomeHeader() {
         </a>
 
         <nav aria-label="Primary" className={menuOpen ? 'hidden' : 'hidden lg:block'}>
-          <ul className="flex items-center gap-[42px]">
+          <ul className="flex items-center gap-5 xl:gap-8">
             {homeDesktopNavigationLinks.map((link) => (
               <li key={link.label}>
                 <a
@@ -69,7 +69,7 @@ export function HomeHeader() {
                         }
                       : undefined
                   }
-                  className="font-['IBM_Plex_Sans'] text-center text-[23px] font-normal leading-[1.4] tracking-normal text-[#363636] transition-colors duration-200 hover:text-[#442C86] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#442C86]"
+                  className="font-['IBM_Plex_Sans'] whitespace-nowrap text-center text-lg xl:text-[23px] font-normal leading-[1.4] tracking-normal text-[#363636] transition-colors duration-200 hover:text-[#442C86] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#442C86]"
                 >
                   {link.label}
                 </a>

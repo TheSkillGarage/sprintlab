@@ -1,17 +1,19 @@
 export const homeNavigationLinks = [
   { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services' },
   { label: 'Portfolio', href: '/portfolio' },
   { label: 'About', href: '/about' },
+  { label: 'Careers', href: '/careers' },
   { label: 'Contact', href: '/contact' },
 ] as const;
 
 // Inline desktop header navigation (lg and up). Mobile keeps the Menu overlay.
-// No dedicated Careers page exists yet, so it points to Contact for now.
 export const homeDesktopNavigationLinks = [
-  { label: 'Services', href: '/#services' },
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services' },
   { label: 'Portfolio', href: '/portfolio' },
   { label: 'About Us', href: '/about' },
-  { label: 'Careers', href: '/contact' },
+  { label: 'Careers', href: '/careers' },
   { label: 'Contact Us', href: '/contact' },
 ] as const;
 
@@ -110,7 +112,7 @@ export const homeSocialLinks = [
 
 export const homeFooterLinks = [
   { label: 'About Us', href: '/about' },
-  { label: 'Services', href: '/#services' },
+  { label: 'Services', href: '/services' },
   { label: 'Portfolio', href: '/portfolio' },
 ] as const;
 

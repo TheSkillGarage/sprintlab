@@ -11,10 +11,16 @@ function Sparkle({ className = '' }: { className?: string }) {
   );
 }
 
-export function HomeCta({ label = 'Start a Conversation' }: { label?: string }) {
+export function HomeCta({
+  label = 'Start a Conversation',
+  spacious = false,
+}: {
+  label?: string;
+  spacious?: boolean;
+}) {
   return (
     <section
-      className="relative overflow-hidden bg-[#5B3FA6] px-6 py-16 text-center text-white sm:px-10 sm:py-24"
+      className={`${spacious ? 'page-cta ' : ''}relative overflow-hidden bg-[#5B3FA6] px-6 py-16 text-center text-white sm:px-10 sm:py-24`}
       id="contact"
     >
       {/* Looper line-swirl artwork, matching the reference exactly */}
