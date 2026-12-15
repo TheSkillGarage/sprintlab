@@ -23,7 +23,7 @@ export function HomeServices() {
               key={service.number}
               data={service}
               index={index}
-              href="/contact"
+              href="/services"
             />
           ))}
         </div>

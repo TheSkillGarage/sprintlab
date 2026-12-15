@@ -1,3 +1,4 @@
+import { AboutApproach } from '../about/AboutApproach';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { projects } from '../../data/projects';
@@ -80,6 +81,7 @@ export function Portfolio() {
           </section>
         ))}
       </div>
+      <AboutApproach />
     </main>
   );
 }

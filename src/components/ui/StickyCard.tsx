@@ -73,7 +73,7 @@ export function StickyCard({
         {href ? (
           <a
             href={href}
-            aria-label={`Talk to us about ${data.title}`}
+            aria-label={`Learn more about ${data.title}`}
             className={`col-span-2 inline-flex size-12 items-center justify-center justify-self-end rounded-full transition lg:col-span-1 lg:size-[52px] ${
               isDark
                 ? 'bg-[#5838AF] text-white hover:bg-[#6644c4]'

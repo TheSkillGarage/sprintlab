@@ -29,21 +29,21 @@ const values = [
 export function AboutValues() {
   return (
     <section className="bg-black py-16 text-white lg:py-[70px]" id="values">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-[70px]">
-        <h2 className="mb-10 text-4xl font-bold leading-tight lg:mb-[70px] lg:text-[80px]">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 md:px-[70px]">
+        <h2 className="mb-10 text-4xl font-bold leading-tight lg:mb-[70px] lg:text-[56px]">
           Our Values<span className="text-[#F6D9C8]">.</span>
         </h2>
         <div className="grid gap-6 md:grid-cols-6 lg:gap-y-16">
           {values.map((value, index) => (
             <article
               key={value.title}
-              className={`rounded-[24px] bg-[#141414] px-6 py-8 lg:px-10 lg:py-16 ${index < 3 ? 'md:col-span-2' : 'md:col-span-3'}`}
+              className={`rounded-[24px] bg-[#141414] px-6 py-8 lg:px-8 lg:py-10 ${index < 3 ? 'md:col-span-2' : 'md:col-span-3'}`}
             >
-              <h3 className="mb-4 text-xl font-bold lg:text-[28px] leading-[1.3]">
+              <h3 className="mb-4 text-xl font-bold lg:text-[22px] leading-[1.3]">
                 <span className="mr-3 text-[#A499EC]">{index + 1}.</span>
                 {value.title}
               </h3>
-              <p className="text-base leading-[1.4] text-white/80 lg:text-[23px]">
+              <p className="text-base leading-[1.4] text-white/80 lg:text-[18px]">
                 {value.description}
               </p>
             </article>
