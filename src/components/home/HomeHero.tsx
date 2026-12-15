@@ -41,10 +41,10 @@ export function HomeHero() {
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F5F5FD00] to-[#5B4793]" />
 
             <div
-              className="absolute inset-x-0 mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-4 sm:flex-row sm:items-end sm:justify-between sm:py-6 md:px-[70px]"
+              className="absolute inset-x-0 mx-auto flex max-w-[1200px] flex-col gap-4 px-4 py-4 sm:flex-row sm:items-end sm:justify-between sm:py-6 md:px-[70px]"
               style={{ bottom: 'min(99px, 10vh)' }}
             >
-              <div className="flex w-fit shrink-0 items-center gap-6 rounded-3xl border border-white/70 bg-white/10 px-8 py-6 backdrop-blur-md">
+              <div className="flex w-fit shrink-0 items-center gap-4 rounded-3xl border border-white/70 bg-white/10 px-6 py-4 backdrop-blur-md">
                 <div className="flex shrink-0 -space-x-2">
                   {[
                     homeAssetPaths.avatar1,
@@ -66,8 +66,8 @@ export function HomeHero() {
                 </span>
               </div>
 
-              <div className="flex w-full max-w-[500px] flex-col gap-3 sm:ml-auto">
-                <div className="rounded-3xl bg-[#442C86] px-8 py-6 text-white">
+              <div className="flex w-full max-w-[440px] flex-col gap-3 sm:ml-auto">
+                <div className="rounded-3xl bg-[#442C86] px-6 py-4 text-white">
                   <p className="text-base leading-[1.4]">
                     From requirements to release, SprintLab Digital gives growing
                     organizations one aligned team of analysts, product leaders,
@@ -79,9 +79,9 @@ export function HomeHero() {
                 <a
                   href="/#services"
                   aria-label="Explore services"
-                  className="flex items-center justify-between rounded-3xl bg-[#F6D9C8] px-8 py-6 transition hover:bg-[#f0ccb6]"
+                  className="flex items-center justify-between rounded-3xl bg-[#F6D9C8] px-6 py-4 transition hover:bg-[#f0ccb6]"
                 >
-                  <span className="text-lg font-semibold uppercase tracking-wide text-[#442C86]">
+                  <span className="text-base font-semibold uppercase tracking-wide text-[#442C86]">
                     Explore services
                   </span>
                   <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[#442C86] text-white">

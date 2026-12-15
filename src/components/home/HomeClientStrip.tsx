@@ -15,7 +15,7 @@ export function HomeClientStrip() {
     <section className="overflow-hidden bg-white py-10 sm:py-14">
       <div className={CONTAINER_CLASSES}>
         <p
-          className="text-center text-base leading-[1.4] sm:text-[23px] sm:leading-[1.4]"
+          className="text-center text-base leading-[1.4] sm:text-[18px] sm:leading-[1.4]"
           style={{ fontFamily: 'IBM Plex Sans, sans-serif', color: '#363636' }}
         >
           Over <span className="font-bold">20</span> design projects created for top

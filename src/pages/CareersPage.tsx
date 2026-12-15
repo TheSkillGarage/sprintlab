@@ -64,7 +64,11 @@ export function CareersPage() {
             loading="lazy"
           />
           {benefits.map((benefit, index) => (
-            <div className={`career-benefit career-benefit-${index + 1}`} key={index}>
+            <div
+              className={`career-benefit career-benefit-${index + 1}`}
+              key={index}
+              tabIndex={0}
+            >
               <span className="benefit-check">
                 <Check size={17} strokeWidth={3} aria-hidden="true" />
               </span>

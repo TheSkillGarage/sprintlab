@@ -1,10 +1,29 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { services } from '../content/services';
 import { UnderlinedText } from '../components/ui/UnderlinedText';
 
 export function ServicesPage() {
-  const [openService, setOpenService] = useState<string | null>(null);
+  const { hash } = useLocation();
+  const initialService =
+    services.find((service) => hash === `#service-trigger-${service.number}`)?.number ??
+    services[0]?.number ??
+    null;
+
+  return <ServicesContent key={hash} initialService={initialService} />;
+}
+
+function ServicesContent({ initialService }: { initialService: string | null }) {
+  const [openService, setOpenService] = useState<string | null>(initialService);
+  const pendingScroll = useRef(false);
+  useLayoutEffect(() => {
+    if (!pendingScroll.current || !openService) return;
+    pendingScroll.current = false;
+    document
+      .getElementById('service-trigger-' + openService)
+      ?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }, [openService]);
   return (
     <main className="services-page text-[#442C86]">
       <section className="page-intro services-intro">
@@ -26,9 +45,10 @@ export function ServicesPage() {
                 id={`service-trigger-${service.number}`}
                 aria-expanded={openService === service.number}
                 aria-controls={`service-panel-${service.number}`}
-                onClick={() =>
-                  setOpenService(openService === service.number ? null : service.number)
-                }
+                onClick={() => {
+                  pendingScroll.current = openService !== service.number;
+                  setOpenService(openService === service.number ? null : service.number);
+                }}
               >
                 <span className="service-number" aria-hidden="true">
                   {service.number}

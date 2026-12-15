@@ -7,7 +7,7 @@ function ApproachLoop() {
 
   return (
     <div
-      className="pointer-events-none absolute inset-x-0 top-[180px] bottom-[330px] hidden lg:block"
+      className="pointer-events-none absolute inset-x-0 top-[140px] bottom-[240px] hidden lg:block"
       aria-hidden="true"
     >
       <svg
@@ -59,20 +59,20 @@ function ApproachCard({ step }: { step: ApproachStep }) {
             : ''
       }`}
     >
-      <article className="relative z-10 flex h-full flex-col rounded-[24px] bg-[#F5F5FD] px-6 pb-8 pt-14 sm:px-8 lg:min-h-[450px] lg:px-10 lg:pb-16 lg:pt-[64px]">
+      <article className="relative z-10 flex h-full flex-col rounded-[24px] bg-[#F5F5FD] px-6 pb-8 pt-14 sm:px-8 lg:min-h-[340px] lg:px-8 lg:pb-10 lg:pt-[48px]">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -top-12 lg:-top-[112px] left-0 z-0 select-none font-bold leading-none tracking-tight text-[#DCDBF9]"
-          style={{ fontSize: 'clamp(6rem, 14vw, 12.5rem)' }}
+          className="pointer-events-none absolute -top-12 lg:-top-[80px] left-0 z-0 select-none font-bold leading-none tracking-tight text-[#DCDBF9]"
+          style={{ fontSize: 'clamp(5rem, 10vw, 9rem)' }}
         >
           {step.number}
         </span>
 
         <div className="relative z-10 flex h-full flex-col">
-          <h3 className="mb-6 text-2xl font-bold leading-tight text-[#442C86] lg:text-[48px]">
+          <h3 className="mb-6 text-2xl font-bold leading-tight text-[#442C86] lg:text-[34px]">
             {step.title}
           </h3>
-          <p className="text-base leading-[1.4] text-[#363636] lg:text-[23px]">
+          <p className="text-base leading-[1.4] text-[#363636] lg:text-[18px]">
             {step.description}
           </p>
 
@@ -80,7 +80,7 @@ function ApproachCard({ step }: { step: ApproachStep }) {
             type="button"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
-            className="mt-auto flex w-full items-center justify-between pt-10 text-base font-semibold text-[#F54F29] lg:text-[23px]"
+            className="mt-auto flex w-full items-center justify-between pt-10 text-base font-semibold text-[#F54F29] lg:text-[18px]"
           >
             <span>You Get</span>
             <svg
@@ -121,12 +121,12 @@ function ApproachCard({ step }: { step: ApproachStep }) {
 export function AboutApproach() {
   return (
     <section className="bg-white pb-12 pt-4 sm:pb-16" id="approach">
-      <div className="mx-auto w-full max-w-[1440px] bg-white px-4 py-8 sm:px-6 md:px-[70px]">
-        <h2 className="mb-24 lg:mb-[210px] text-3xl font-bold leading-tight text-[#442C86] lg:text-[80px]">
+      <div className="mx-auto w-full max-w-[1200px] bg-white px-4 py-8 sm:px-6 md:px-[70px]">
+        <h2 className="mb-24 lg:mb-[150px] text-3xl font-bold leading-tight text-[#442C86] lg:text-[56px]">
           Our Approach<span className="text-[#F6D9C8]">.</span>
         </h2>
 
-        <div className="relative isolate grid [--approach-column-gap:clamp(64px,8.6vw,124px)] gap-x-[var(--approach-column-gap)] gap-y-24 lg:gap-y-[290px] lg:grid-cols-2">
+        <div className="relative isolate grid [--approach-column-gap:clamp(64px,8.6vw,124px)] gap-x-[var(--approach-column-gap)] gap-y-24 lg:gap-y-[180px] lg:grid-cols-2">
           <ApproachLoop />
           {aboutApproachCards.map((step) => (
             <ApproachCard key={step.number} step={step} />

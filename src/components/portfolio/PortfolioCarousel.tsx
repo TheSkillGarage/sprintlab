@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
 import { useReducedMotion } from 'framer-motion';
 import { homeProjectBrands } from '../../content/home';
 import { projects } from '../../data/projects';
@@ -16,7 +15,6 @@ export function PortfolioCarousel() {
   const [hovered, setHovered] = useState(false);
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
-  const [active, setActive] = useState(0);
   const drag = useRef({ down: false, moved: false, startX: 0, startScroll: 0 });
   const settleTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -83,11 +81,6 @@ export function PortfolioCarousel() {
         element.scrollTo({ left: element.scrollLeft + cycle, behavior: 'instant' });
       else if (!hasFocusedSlide && element.scrollLeft > cycle * 1.5)
         element.scrollTo({ left: element.scrollLeft - cycle, behavior: 'instant' });
-      setActive(
-        ((Math.round(element.scrollLeft / width) % carouselProjects.length) +
-          carouselProjects.length) %
-          carouselProjects.length,
-      );
     }, 160);
   }
 
@@ -179,33 +172,6 @@ export function PortfolioCarousel() {
             )),
           )}
         </div>
-      </div>
-      <div className="portfolio-carousel-controls">
-        <button type="button" onClick={() => move(-1)} aria-label="Previous project">
-          <ArrowLeft size={20} aria-hidden="true" />
-        </button>
-        <span
-          className="portfolio-carousel-position"
-          aria-live={paused ? 'polite' : 'off'}
-        >
-          {String(active + 1).padStart(2, '0')} / 04
-        </span>
-        <button type="button" onClick={() => move(1)} aria-label="Next project">
-          <ArrowRight size={20} aria-hidden="true" />
-        </button>
-        {!reducedMotion && (
-          <button
-            type="button"
-            onClick={() => setPaused((value) => !value)}
-            aria-label={paused ? 'Play carousel' : 'Pause carousel'}
-          >
-            {paused ? (
-              <Play size={18} aria-hidden="true" />
-            ) : (
-              <Pause size={18} aria-hidden="true" />
-            )}
-          </button>
-        )}
       </div>
     </div>
   );
