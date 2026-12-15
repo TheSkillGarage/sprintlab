@@ -45,7 +45,7 @@ export function HomeMenuOverlay({ onClose }: HomeMenuOverlayProps) {
                 instead of overflowing its row. */}
             <span
               className="relative inline-block font-['IBM_Plex_Sans'] font-bold capitalize leading-none text-white transition-transform duration-300 ease-out group-hover:translate-x-4 group-aria-[current=page]:px-4 group-aria-[current=page]:text-[#442C86] group-hover:text-white"
-              style={{ fontSize: 'clamp(1.75rem, 3vw + 4vh, 100px)' }}
+              style={{ fontSize: 'clamp(1.5rem, 2.5vw + 3vh, 72px)' }}
             >
               {link.label}
             </span>

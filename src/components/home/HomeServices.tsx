@@ -3,11 +3,11 @@ import { StickyCard } from '../ui/StickyCard';
 
 export function HomeServices() {
   return (
-    <section className="bg-white py-16 sm:py-20" id="services">
-      <div className="mx-auto w-[min(1440px,calc(100%-32px))] md:px-[70px]">
+    <section className="bg-white py-12 sm:py-16" id="services">
+      <div className="mx-auto w-[min(1200px,calc(100%-32px))] md:px-[70px]">
         <h2
           className="mb-10 font-bold leading-[1.4] text-[#442C86] sm:mb-12"
-          style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: 40 }}
+          style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: 32 }}
         >
           Services<span className="text-[#F6D9C8]">.</span>
         </h2>

@@ -27,7 +27,7 @@ export function PortfolioDetails() {
   return (
     <main className="bg-white min-h-screen">
       <div className="w-full bg-[#F5F5FD] ">
-        <div className="p-6 lg:p-[70px] max-w-[1400px] mx-auto ">
+        <div className="p-6 lg:p-[48px] max-w-[1200px] mx-auto ">
           {/* Back Button */}
           <button
             onClick={handleBack}
@@ -37,7 +37,7 @@ export function PortfolioDetails() {
             Back
           </button>
           {/* Hero Image */}
-          <div className="overflow-hidden rounded-[24px] mb-8 max-w-[1400px] mx-auto">
+          <div className="overflow-hidden rounded-[24px] mb-8 max-w-[1200px] mx-auto">
             <picture className="block">
               {project.imageMobile && (
                 <source media="(max-width: 767px)" srcSet={project.imageMobile} />
@@ -53,18 +53,18 @@ export function PortfolioDetails() {
           {/* Project Meta */}
           <div className="flex flex-col gap-3 text-xs md:text-sm mb-12 bg-primary-50/30 p-4 md:p-6 rounded-[24px]">
             <div className="grid grid-cols-[100px_1fr] md:grid-cols-[150px_1fr] gap-4">
-              <span className="font-bold text-primary-100 text-base lg:text-[19px]">
+              <span className="font-bold text-primary-100 text-base lg:text-[17px]">
                 Client:
               </span>
-              <span className="text-base lg:text-[19px] text-grey-900">
+              <span className="text-base lg:text-[17px] text-grey-900">
                 {project.title}
               </span>
             </div>
             <div className="grid grid-cols-[100px_1fr] md:grid-cols-[150px_1fr] gap-4">
-              <span className="font-bold text-primary-100 text-base lg:text-[19px]">
+              <span className="font-bold text-primary-100 text-base lg:text-[17px]">
                 Scope of Work:
               </span>
-              <span className="text-base lg:text-[19px] text-grey-900">
+              <span className="text-base lg:text-[17px] text-grey-900">
                 {project.scope}
               </span>
             </div>
@@ -73,7 +73,7 @@ export function PortfolioDetails() {
       </div>
       <div className="w-full">
         {/* Content Sections */}
-        <div className="p-6 lg:px-[70px] lg:pb-[70px] w-full max-w-[1400px] mx-auto">
+        <div className="p-6 lg:px-[48px] lg:pb-[48px] w-full max-w-[1200px] mx-auto">
           {/* Section 1: Text only */}
           <div className="mb-10">
             <h2 className="text-2xl md:text-3xl font-bold text-grey-900 mb-4">
@@ -90,7 +90,7 @@ export function PortfolioDetails() {
 
           {/* Section 2: Full width image */}
           {project.detailImages[0] && (
-            <div className="overflow-hidden rounded-[24px] max-w-[1300px] mx-auto">
+            <div className="overflow-hidden rounded-[24px] max-w-[1100px] mx-auto">
               <picture className="block">
                 {project.detailImagesMobile?.[0] && (
                   <source
@@ -108,7 +108,7 @@ export function PortfolioDetails() {
           )}
 
           {/* Section 3: Split text and image */}
-          <div className="my-[70px]">
+          <div className="my-[48px]">
             <h2 className="text-2xl md:text-3xl font-bold text-grey-900 mb-4">
               Our Approach & Solution
             </h2>
@@ -125,7 +125,7 @@ export function PortfolioDetails() {
                   <img
                     src={project.detailImages[1]}
                     alt={`${project.title} detail 2`}
-                    className="w-full h-auto md:h-[350px] lg:h-[450px] object-cover"
+                    className="w-full h-auto md:h-[300px] lg:h-[360px] object-cover"
                   />
                 </picture>
               </div>
@@ -145,7 +145,7 @@ export function PortfolioDetails() {
           </div>
 
           {/* Section 4: Split image and image */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-[70px]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-[48px]">
             {project.detailImages[2] && (
               <div className="overflow-hidden rounded-[24px]">
                 <picture className="block">
@@ -158,7 +158,7 @@ export function PortfolioDetails() {
                   <img
                     src={project.detailImages[2]}
                     alt={`${project.title} detail 3`}
-                    className="w-full h-auto md:h-[400px] object-cover"
+                    className="w-full h-auto md:h-[320px] object-cover"
                   />
                 </picture>
               </div>
@@ -175,7 +175,7 @@ export function PortfolioDetails() {
                   <img
                     src={project.detailImages[3]}
                     alt={`${project.title} detail 4`}
-                    className="w-full h-auto md:h-[400px] object-cover"
+                    className="w-full h-auto md:h-[320px] object-cover"
                   />
                 </picture>
               </div>
@@ -184,7 +184,7 @@ export function PortfolioDetails() {
 
           {/* Section 5: Video Player */}
           {project.videoLink && (
-            <div className="relative overflow-hidden rounded-[24px] mb-10 w-full h-[300px] md:h-[500px]">
+            <div className="relative overflow-hidden rounded-[24px] mb-10 w-full h-[300px] md:h-[400px]">
               <iframe
                 src={project.videoLink}
                 title={`${project.title} video`}
@@ -200,8 +200,8 @@ export function PortfolioDetails() {
 
       {/* See Next Project */}
       <section className="bg-[#F5F5FD] w-full">
-        <div className="p-6 lg:p-[70px] w-full max-w-[1400px] mx-auto">
-          <p className="font-semibold text-base lg:text-[28px] text-primary-100 mb-3">
+        <div className="p-6 lg:p-[48px] w-full max-w-[1200px] mx-auto">
+          <p className="font-semibold text-base lg:text-[22px] text-primary-100 mb-3">
             See Next Project
           </p>
           <button

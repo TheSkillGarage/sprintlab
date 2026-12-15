@@ -79,10 +79,10 @@ export function Contact() {
   return (
     <>
       <section
-        className="bg-[#F5F5FD] px-4 pb-16 pt-16 text-center sm:px-6 sm:py-20 lg:px-[70px] lg:pb-[80px] lg:pt-[130px]"
+        className="bg-[#F5F5FD] px-4 pb-16 pt-16 text-center sm:px-6 sm:py-20 lg:px-[70px] lg:pb-[64px] lg:pt-[88px]"
         id="contact-hero"
       >
-        <h1 className="mx-auto max-w-[1100px] text-[clamp(2.5rem,9vw,130px)] font-bold leading-[1.2] text-[#442C86]">
+        <h1 className="mx-auto max-w-[1100px] text-[clamp(2.5rem,6.5vw,88px)] font-bold leading-[1.2] text-[#442C86]">
           Ready to start
           <br />a{' '}
           <span className="relative isolate inline-block">
@@ -103,16 +103,16 @@ export function Contact() {
             </svg>
           </span>
         </h1>
-        <p className="mx-auto mt-10 max-w-[920px] text-base leading-[1.4] text-[#442C86] sm:text-xl lg:mt-[54px] lg:text-[28px]">
+        <p className="mx-auto mt-10 max-w-[920px] text-base leading-[1.4] text-[#442C86] sm:text-xl lg:mt-[36px] lg:text-[22px]">
           Whether you have a question, want to tell us about your project, or are
           interested in working together, we&apos;ll be happy to hear from you!
         </p>
       </section>
 
       {/* Form section */}
-      <section className="bg-black px-6 py-16 sm:px-10 sm:py-20 md:px-[70px]">
-        <div className="mx-auto w-full max-w-[1300px]">
-          <h2 className="text-2xl font-bold leading-tight text-white sm:text-3xl md:text-4xl">
+      <section className="bg-black px-6 py-12 sm:px-10 sm:py-16 md:px-[70px]">
+        <div className="mx-auto w-full max-w-[1060px]">
+          <h2 className="text-2xl font-bold leading-tight text-white sm:text-3xl">
             We would love to hear from you.
           </h2>
 

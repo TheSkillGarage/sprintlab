@@ -24,16 +24,16 @@ const EASE: [number, number, number, number] = [0, 0, 0.58, 1];
 type CardRole = 'active' | 'secondary' | 'rest';
 
 const SIZE_BY_ROLE: Record<CardRole, { width: number; height: number }> = {
-  active: { width: 400, height: 600 },
-  secondary: { width: 209, height: 500 },
-  rest: { width: 209, height: 400 },
+  active: { width: 320, height: 480 },
+  secondary: { width: 180, height: 400 },
+  rest: { width: 180, height: 320 },
 };
 
 // Single rule for every state: the active card is featured; the card
 // immediately AFTER it is secondary; everything else is compact. The last
 // card (index 4) has no card after it, so there is no wraparound — when
 // it's active, every other card is simply compact, matching the reference
-// screenshots exactly (no card goes back to 500px when Card 5 is active).
+// screenshots exactly (no card goes back to 400px when Card 5 is active).
 function roleFor(index: number, active: number): CardRole {
   if (index === active) return 'active';
   if (index === active + 1) return 'secondary';
@@ -101,7 +101,7 @@ function ViewAllProjectsLink({
         navigate('/portfolio');
       }}
       style={{ color: '#fff' }}
-      className={`inline-flex items-center justify-center gap-3 rounded-[16px] bg-[#5838AF] px-6 py-5 text-lg font-semibold uppercase tracking-wide !text-white transition hover:bg-[#4c2f9c] ${className}`}
+      className={`inline-flex items-center justify-center gap-3 rounded-[16px] bg-[#5838AF] px-5 py-4 text-base font-semibold uppercase tracking-wide !text-white transition hover:bg-[#4c2f9c] ${className}`}
     >
       {label}
       <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[#442C86] text-white">
@@ -132,15 +132,15 @@ export function HomeProjects({
 }) {
   const navigate = useNavigate();
   // Card 0 (the sidebar) is active by default — this is the true initial
-  // state per the reference: sidebar at 400x600, Balenciaga (card 1) at
-  // the 209x500 secondary size, everything else compact.
+  // state per the reference: sidebar at 320x480, Balenciaga (card 1) at
+  // the 180x400 secondary size, everything else compact.
   const [active, setActive] = useState(0);
   const sidebarRole = roleFor(0, active);
   const isSidebarActive = sidebarRole === 'active';
 
   return (
-    <section className="bg-white py-16 sm:py-20" id={sectionId}>
-      <div className="mx-auto w-[min(1440px,calc(100%-32px))] md:px-[70px]">
+    <section className="bg-white py-12 sm:py-16" id={sectionId}>
+      <div className="mx-auto w-[min(1200px,calc(100%-32px))] md:px-[70px]">
         {/* MOBILE: plain heading above, a peeking snap-carousel of project
             cards, and a full-width button below the carousel. */}
         <div className="flex flex-col gap-6 md:hidden">
@@ -167,7 +167,7 @@ export function HomeProjects({
               <figure
                 key={project.title}
                 onClick={() => navigate(`/portfolio/${project.id}`)}
-                className="relative h-[26rem] w-[85%] shrink-0 cursor-pointer snap-center overflow-hidden rounded-b-[24px]"
+                className="relative h-[21rem] w-[85%] shrink-0 cursor-pointer snap-center overflow-hidden rounded-b-[24px]"
               >
                 <ProjectImage project={project} />
                 <span className="absolute left-4 top-4 rounded-full bg-black/50 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
@@ -184,7 +184,7 @@ export function HomeProjects({
         {/* DESKTOP/TABLET: one uniform 5-card row, top-aligned. overflow-x-auto
             keeps any overflow CONTAINED to this row (scrollable within the
             component) instead of forcing the whole page to grow a horizontal
-            scrollbar when the active card's 400px width doesn't fit the
+            scrollbar when the active card's 320px width doesn't fit the
             viewport alongside the other four cards. */}
         <div
           className="hidden items-start gap-4 overflow-x-auto pb-2 md:flex"
@@ -204,12 +204,12 @@ export function HomeProjects({
               height: SIZE_BY_ROLE[sidebarRole].height,
             }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="flex shrink-0 flex-col justify-between overflow-hidden rounded-b-[24px] bg-[#442C86] p-6 text-white sm:p-7"
+            className="flex shrink-0 flex-col justify-between overflow-hidden rounded-b-[24px] bg-[#442C86] p-5 text-white sm:p-6"
           >
             <div>
               <h2
                 className="max-w-[345px] font-bold leading-[1.4]"
-                style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: 40 }}
+                style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: 32 }}
               >
                 {title}
                 <span className="text-[#8F7BEA]">.</span>
@@ -220,7 +220,7 @@ export function HomeProjects({
                 animate={{ opacity: isSidebarActive ? 1 : 0 }}
                 transition={{ duration: 0.2, ease: EASE }}
                 className="mt-4 max-w-[345px] font-normal leading-[1.4] text-white"
-                style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: 23 }}
+                style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: 18 }}
               >
                 {description}
               </motion.p>

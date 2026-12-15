@@ -20,7 +20,7 @@ export function HomeCta({
 }) {
   return (
     <section
-      className={`${spacious ? 'page-cta ' : ''}relative overflow-hidden bg-[#5B3FA6] px-6 py-16 text-center text-white sm:px-10 sm:py-24`}
+      className={`${spacious ? 'page-cta ' : ''}relative overflow-hidden bg-[#5B3FA6] px-6 py-16 text-center text-white sm:px-10 sm:py-16`}
       id="contact"
     >
       {/* Looper line-swirl artwork, matching the reference exactly */}
@@ -35,7 +35,7 @@ export function HomeCta({
       <Sparkle className="absolute bottom-10 right-8 size-6 text-white/60 sm:bottom-14 sm:right-14 sm:size-7" />
 
       <div className="relative mx-auto max-w-2xl">
-        <h2 className="text-[clamp(2rem,6vw,4rem)] font-bold leading-tight">
+        <h2 className="text-[clamp(1.875rem,4.5vw,3.5rem)] font-bold leading-tight">
           Ready to
           <br />
           work with us<span className="text-[#C7BAEF]">?</span>

@@ -69,7 +69,7 @@ export function HomeHeader() {
                         }
                       : undefined
                   }
-                  className="font-['IBM_Plex_Sans'] whitespace-nowrap text-center text-lg xl:text-[23px] font-normal leading-[1.4] tracking-normal text-[#363636] transition-colors duration-200 hover:text-[#442C86] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#442C86]"
+                  className="font-['IBM_Plex_Sans'] whitespace-nowrap text-center text-base xl:text-[18px] font-normal leading-[1.4] tracking-normal text-[#363636] transition-colors duration-200 hover:text-[#442C86] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#442C86]"
                 >
                   {link.label}
                 </a>

@@ -39,7 +39,7 @@ export function StickyCard({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-80px' }}
         transition={{ duration: 0.5, ease: EASE }}
-        className={`grid grid-cols-[auto_1fr] items-center gap-3 rounded-[24px] border p-6 shadow-[0_20px_50px_rgba(68,44,134,0.08)] sm:gap-5 sm:p-10 lg:min-h-[328px] ${href ? 'lg:grid-cols-[0.35fr_1.65fr_auto]' : 'lg:grid-cols-[0.35fr_1.65fr]'} lg:gap-8 lg:p-16 ${
+        className={`grid grid-cols-[auto_1fr] items-center gap-3 rounded-[24px] border p-6 shadow-[0_20px_50px_rgba(68,44,134,0.08)] sm:gap-5 sm:p-8 lg:min-h-[250px] ${href ? 'lg:grid-cols-[0.35fr_1.65fr_auto]' : 'lg:grid-cols-[0.35fr_1.65fr]'} lg:gap-8 lg:p-10 ${
           isDark
             ? 'border-[#442C86] bg-[#442C86] text-white'
             : 'border-[#E6E4F5] bg-[#F5F5FD] text-slate-900'
@@ -48,7 +48,7 @@ export function StickyCard({
         <p
           className="font-black leading-none tracking-tight"
           style={{
-            fontSize: 'clamp(4.5rem, 11vw, 10rem)',
+            fontSize: 'clamp(3.5rem, 8vw, 7rem)',
             color: '#DCDBF9',
           }}
         >
@@ -56,7 +56,7 @@ export function StickyCard({
         </p>
         <div className="flex flex-col gap-2 sm:gap-3">
           <h3
-            className={`text-xl font-bold leading-[1.4] sm:text-2xl lg:text-[2rem] ${
+            className={`text-xl font-bold leading-[1.4] sm:text-2xl lg:text-[1.75rem] ${
               isDark ? 'text-white' : 'text-[#442C86]'
             }`}
           >
