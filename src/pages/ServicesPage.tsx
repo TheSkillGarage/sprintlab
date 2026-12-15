@@ -1,12 +1,21 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { services } from '../content/services';
 import { UnderlinedText } from '../components/ui/UnderlinedText';
 
 export function ServicesPage() {
-  const [openService, setOpenService] = useState<string | null>(
-    services[0]?.number ?? null,
-  );
+  const { hash } = useLocation();
+  const initialService =
+    services.find((service) => hash === `#service-trigger-${service.number}`)?.number ??
+    services[0]?.number ??
+    null;
+
+  return <ServicesContent key={hash} initialService={initialService} />;
+}
+
+function ServicesContent({ initialService }: { initialService: string | null }) {
+  const [openService, setOpenService] = useState<string | null>(initialService);
   const pendingScroll = useRef(false);
   useLayoutEffect(() => {
     if (!pendingScroll.current || !openService) return;

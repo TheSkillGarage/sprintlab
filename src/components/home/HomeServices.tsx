@@ -23,7 +23,7 @@ export function HomeServices() {
               key={service.number}
               data={service}
               index={index}
-              href="/services"
+              href={`/services#service-trigger-${service.number}`}
             />
           ))}
         </div>
