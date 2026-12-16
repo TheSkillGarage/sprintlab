@@ -125,7 +125,7 @@ export function PortfolioDetails() {
                   <img
                     src={project.detailImages[1]}
                     alt={`${project.title} detail 2`}
-                    className="w-full h-auto md:h-[300px] lg:h-[360px] object-cover"
+                    className={`w-full h-auto object-cover ${project.preserveDetailImageRatio ? '' : 'md:h-[300px] lg:h-[360px]'}`}
                   />
                 </picture>
               </div>
@@ -158,7 +158,7 @@ export function PortfolioDetails() {
                   <img
                     src={project.detailImages[2]}
                     alt={`${project.title} detail 3`}
-                    className="w-full h-auto md:h-[320px] object-cover"
+                    className={`w-full h-auto object-cover ${project.preserveDetailImageRatio ? '' : 'md:h-[320px]'}`}
                   />
                 </picture>
               </div>
@@ -175,7 +175,7 @@ export function PortfolioDetails() {
                   <img
                     src={project.detailImages[3]}
                     alt={`${project.title} detail 4`}
-                    className="w-full h-auto md:h-[320px] object-cover"
+                    className={`w-full h-auto object-cover ${project.preserveDetailImageRatio ? '' : 'md:h-[320px]'}`}
                   />
                 </picture>
               </div>

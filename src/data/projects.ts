@@ -1,10 +1,4 @@
 import {
-  Boss,
-  CoachMeAIHero,
-  CoachMeAIDetail1,
-  CoachMeAIDetail2,
-  CoachMeAIDetail3,
-  CoachMeAIDetail4,
   AfroshopHero,
   AfroshopDetail1,
   AfroshopDetail2,
@@ -15,11 +9,6 @@ import {
   SpeakeetDetail2,
   SpeakeetDetail3,
   SpeakeetDetail4,
-  CoachMeAIHeroMobile,
-  CoachMeAIDetail1Mobile,
-  CoachMeAIDetail2Mobile,
-  CoachMeAIDetail3Mobile,
-  CoachMeAIDetail4Mobile,
   AfroshopHeroMobile,
   AfroshopDetail1Mobile,
   AfroshopDetail2Mobile,
@@ -31,6 +20,14 @@ import {
   SpeakeetDetail3Mobile,
   SpeakeetDetail4Mobile,
 } from '../asset';
+import CoachMeAIHero from '../asset/portfolio/coachme-ai-dashboard.png';
+import CoachMeAIDetail1 from '../asset/portfolio/coachme-ai-resume-tailor.png';
+import CoachMeAIDetail2 from '../asset/portfolio/coachme-ai-job-search.png';
+import CoachMeAIDetail3 from '../asset/portfolio/coachme-ai-mobile-lineup.png';
+import CoachMeAIDetail4 from '../asset/portfolio/coachme-ai-mobile-inbox.png';
+import TheSkillGarageHero from '../asset/portfolio/theskillgarage-homepage.png';
+import TheSkillGarageDiscover from '../asset/portfolio/theskillgarage-discover.png';
+import TheSkillGarageMentor from '../asset/portfolio/theskillgarage-mentor.png';
 
 export interface PortfolioProject {
   id: string;
@@ -46,6 +43,7 @@ export interface PortfolioProject {
   gridClass: string;
   detailImages: string[];
   detailImagesMobile?: string[];
+  preserveDetailImageRatio?: boolean;
   challenge: string[];
   approach: string[];
   videoLink: string;
@@ -63,7 +61,6 @@ export const projects: PortfolioProject[] = [
     scope:
       'Product Strategy, Business Analysis, Brand & UX/UI Design, Full-Stack Development, AI Integration, Launch & Optimization',
     image: CoachMeAIHero,
-    imageMobile: CoachMeAIHeroMobile,
     gridClass: 'lg:col-span-2',
     detailImages: [
       CoachMeAIDetail1,
@@ -71,12 +68,7 @@ export const projects: PortfolioProject[] = [
       CoachMeAIDetail3,
       CoachMeAIDetail4,
     ],
-    detailImagesMobile: [
-      CoachMeAIDetail1Mobile,
-      CoachMeAIDetail2Mobile,
-      CoachMeAIDetail3Mobile,
-      CoachMeAIDetail4Mobile,
-    ],
+    preserveDetailImageRatio: true,
     challenge: [
       'Job seekers lose hours on every application. They rewrite resumes and cover letters for each posting, jump between job boards, and lose track of which roles they applied to and who replied. CoachMe AI wanted one platform that takes a candidate from search to interview. SprintLab Digital was the end-to-end delivery partner and owned the whole value chain: discovery, requirements, design, engineering, launch and ongoing improvement.',
     ],
@@ -127,9 +119,10 @@ export const projects: PortfolioProject[] = [
     country: 'Canada / Global',
     scope:
       'Product Strategy, Business Analysis, Brand & UX/UI Design, Full-Stack Development, Conversion Optimization, Launch & Optimization',
-    image: Boss,
+    image: TheSkillGarageHero,
     gridClass: 'lg:col-span-1',
-    detailImages: [Boss, Boss],
+    detailImages: [TheSkillGarageDiscover, TheSkillGarageMentor],
+    preserveDetailImageRatio: true,
     challenge: [
       'Career changers can learn business analysis or product management from any course, but hiring managers still ask the same question: where is your experience? TheSkillGarage built its offer around answering it, placing learners on real client projects in cross-functional teams across North America, Europe and Africa. Selling that promise online is hard. Prospective students are cautious about cost and credibility, and every enrollment sets off an operational chain of scheduling, payment, team placement and mentoring across time zones. TheSkillGarage needed a platform that could win a skeptical learner’s trust and then deliver on it at scale. SprintLab Digital was the end-to-end delivery partner and owned the whole value chain: discovery, requirements, design, engineering, launch and ongoing improvement.',
     ],
