@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { services } from '../content/services';
 import { UnderlinedText } from '../components/ui/UnderlinedText';
+import { AboutApproach } from '../components/about/AboutApproach';
 
 export function ServicesPage() {
   const { hash } = useLocation();
@@ -84,6 +85,7 @@ function ServicesContent({ initialService }: { initialService: string | null }) 
           </section>
         ))}
       </section>
+      <AboutApproach />
     </main>
   );
 }
