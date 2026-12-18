@@ -6,21 +6,19 @@
   --color-grey-900: #363636;
 }
 
-/* Home hero: on mobile/tablet this sizes itself naturally (no vh math).
-   On desktop (>=1024px, matching Tailwind's `lg`) header + hero are kept
-   within one viewport — that's a desktop-only requirement, so it's gated
-   behind the media query instead of applying everywhere. */
+/* Keep mobile sizing natural. Cap the desktop fold so zooming out or using
+   a tall display cannot stretch it far beyond the heading and artwork. */
 .hero-heading {
   font-size: clamp(2.25rem, 8vw, 3.5rem);
 }
 
 @media (min-width: 1024px) {
   .hero-fold {
-    min-height: calc(100dvh - 108px);
+    min-height: min(900px, calc(100dvh - 108px));
   }
 
   .hero-fold-inner {
-    min-height: calc(100dvh - 108px);
+    min-height: min(900px, calc(100dvh - 108px));
     justify-content: center;
     padding-top: 0;
     padding-bottom: 0;

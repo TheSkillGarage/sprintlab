@@ -140,10 +140,10 @@ export function HomeProjects({
 
   return (
     <section className="bg-white py-12 sm:py-16" id={sectionId}>
-      <div className="mx-auto w-[min(1200px,calc(100%-32px))] md:px-[70px]">
+      <div className="mx-auto w-[min(1200px,calc(100%-32px))]">
         {/* MOBILE: plain heading above, a peeking snap-carousel of project
             cards, and a full-width button below the carousel. */}
-        <div className="flex flex-col gap-6 md:hidden">
+        <div className="flex flex-col gap-6 xl:hidden">
           <div>
             <h2
               className="font-bold leading-[1.4] text-[#442C86]"
@@ -181,13 +181,10 @@ export function HomeProjects({
           <ViewAllProjectsLink label={linkLabel} className="w-full" />
         </div>
 
-        {/* DESKTOP/TABLET: one uniform 5-card row, top-aligned. overflow-x-auto
-            keeps any overflow CONTAINED to this row (scrollable within the
-            component) instead of forcing the whole page to grow a horizontal
-            scrollbar when the active card's 320px width doesn't fit the
-            viewport alongside the other four cards. */}
+        {/* The five-card row needs 1,104px including gaps. Only use it where
+            all cards fit; narrower screens use the swipe carousel above. */}
         <div
-          className="hidden items-start gap-4 overflow-x-auto pb-2 md:flex"
+          className="hidden items-start gap-4 pb-2 xl:flex"
           onMouseLeave={() => setActive(0)}
         >
           {/* Sidebar — index 0, sized by the exact same roleFor() rule as

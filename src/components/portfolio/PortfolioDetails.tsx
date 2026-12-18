@@ -25,7 +25,7 @@ export function PortfolioDetails() {
   };
 
   return (
-    <main className="bg-white min-h-screen">
+    <main className="bg-white">
       <div className="w-full bg-[#F5F5FD] ">
         <div className="p-6 lg:p-[48px] max-w-[1200px] mx-auto ">
           {/* Back Button */}
