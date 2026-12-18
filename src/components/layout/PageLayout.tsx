@@ -12,9 +12,9 @@ export function PageLayout({ children }: PageLayoutProps) {
   const spaciousCta =
     pathname === '/services' || pathname === '/careers' || pathname === '/portfolio';
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="flex flex-col bg-white">
       <HomeHeader />
-      <div className="flex-grow flex flex-col">{children}</div>
+      <div className="flex flex-col">{children}</div>
       <HomeCta spacious={spaciousCta} />
       <Footer />
     </div>
