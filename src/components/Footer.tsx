@@ -64,7 +64,7 @@ export function Footer() {
 
           <div className="mt-4 flex w-full items-center justify-between gap-4 text-[11px] text-white lg:text-base">
             <p>(c) SprintLab Digital 2026</p>
-            <a href="#" className="transition-colors hover:text-white">
+            <a href="/privacy-policy" className="transition-colors hover:text-white">
               Our Privacy Policy
             </a>
           </div>

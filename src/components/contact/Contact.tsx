@@ -183,6 +183,17 @@ export function Contact() {
               />
             </Field>
 
+            <p className="text-sm text-white/70">
+              Read our{' '}
+              <a
+                href="/privacy-policy"
+                className="underline underline-offset-4 hover:text-white"
+              >
+                Privacy Policy
+              </a>{' '}
+              for information about your personal data.
+            </p>
+
             <button
               type="submit"
               disabled={status === 'submitting'}
