@@ -9,13 +9,14 @@ interface PageLayoutProps {
 
 export function PageLayout({ children }: PageLayoutProps) {
   const { pathname } = useLocation();
+  const isPrivacyPolicy = pathname.replace(/\/$/, '') === '/privacy-policy';
   const spaciousCta =
     pathname === '/services' || pathname === '/careers' || pathname === '/portfolio';
   return (
-    <div className="flex flex-col bg-white">
+    <div className={`flex flex-col bg-white${isPrivacyPolicy ? ' privacy-layout' : ''}`}>
       <HomeHeader />
       <div className="flex flex-col">{children}</div>
-      <HomeCta spacious={spaciousCta} />
+      {!isPrivacyPolicy && <HomeCta spacious={spaciousCta} />}
       <Footer />
     </div>
   );

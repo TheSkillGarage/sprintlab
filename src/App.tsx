@@ -7,6 +7,7 @@ import { ContactPage } from './pages/ContactPage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { CareersPage } from './pages/CareersPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { ScrollToTop } from './components/layout/ScrollToTop';
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/careers" element={<CareersPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         </Routes>
       </PageLayout>
     </BrowserRouter>

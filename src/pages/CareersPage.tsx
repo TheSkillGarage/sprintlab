@@ -186,16 +186,7 @@ export function CareersPage() {
             <label className="career-consent">
               <input type="checkbox" required />
               <span>
-                I agree to the{' '}
-                <a
-                  href="#application-privacy"
-                  onClick={() => {
-                    const notice = document.getElementById('application-privacy');
-                    if (notice instanceof HTMLDetailsElement) notice.open = true;
-                  }}
-                >
-                  Privacy Notice
-                </a>
+                I agree to the <a href="/privacy-policy">Privacy Notice</a>
               </span>
             </label>
             <button type="submit" className="application-submit">
@@ -212,16 +203,6 @@ export function CareersPage() {
                 details and résumé to enquiries@sprintlabdigital.com.
               </p>
             )}
-            <details id="application-privacy" className="application-privacy">
-              <summary>Privacy Notice</summary>
-              <p>
-                This form prepares an email with the details you enter. Your selected
-                résumé stays on your device until you attach it in your email app. Sending
-                the email shares your application with SprintLab Digital for recruitment
-                enquiries. For questions about your information, contact
-                enquiries@sprintlabdigital.com.
-              </p>
-            </details>
           </form>
         </div>
       </section>

@@ -14,6 +14,7 @@ export function HomeHeader() {
     pathname === '/careers' ||
     pathname === '/about' ||
     pathname === '/contact' ||
+    pathname.replace(/\/$/, '') === '/privacy-policy' ||
     pathname === '/portfolio' ||
     pathname.startsWith('/portfolio/');
   function isCurrent(link: (typeof homeDesktopNavigationLinks)[number]) {
